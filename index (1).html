@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Sudharson Productions — Independent Tamil Short Films</title>
+<meta name="description" content="Tamil Sudharson Productions — an independent Tamil short film production house crafting original, emotional cinematic stories.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Tailwind (CDN, config inline, no build step) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          film: {
+            black: '#050403',
+            bg: '#0B0908',
+            alt: '#15100C',
+            card: '#1B1511',
+          },
+          gold: '#E8A33D',
+          ember: '#D6572A',
+          cream: '#F2E9DC',
+          muted: '#9C8F7E',
+        },
+        fontFamily: {
+          slate: ['"Bebas Neue"', 'sans-serif'],
+          credit: ['"Playfair Display"', 'serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-film-bg text-cream font-body antialiased overflow-x-hidden">
+
+<!-- ============ CLAPPERBOARD INTRO ============ -->
+<div id="slate-intro" class="fixed inset-0 z-[100] bg-film-black flex items-center justify-center">
+  <button id="skip-intro" class="absolute top-6 right-6 text-xs tracking-[0.2em] text-muted hover:text-gold transition-colors font-body uppercase border border-white/10 rounded-full px-4 py-2">Skip ›</button>
+
+  <div class="film-grain"></div>
+
+  <div id="slate-rig" class="relative w-[82vw] max-w-[420px]">
+    <!-- Clapper stick (top bar) -->
+    <div id="clap-stick" class="relative h-12 sm:h-14 rounded-t-sm origin-bottom-left stripe-bg border-b-4 border-film-black shadow-2xl"></div>
+    <!-- Slate board -->
+    <div class="bg-[#0f0c0a] border-2 border-gold/40 rounded-b-sm px-5 py-6 sm:px-7 sm:py-8 shadow-2xl">
+      <div class="flex justify-between text-[10px] sm:text-xs tracking-[0.25em] uppercase text-muted font-body mb-4">
+        <span>Prod. TSP-01</span>
+        <span>Scene 01</span>
+        <span>Take 01</span>
+      </div>
+      <div class="text-center">
+        <p class="font-credit italic text-gold/80 text-sm sm:base mb-1">a short film by</p>
+        <h1 class="font-slate text-4xl sm:text-6xl tracking-wider text-cream leading-none">TAMIL SUDHARSON</h1>
+        <p class="font-slate text-lg sm:text-2xl tracking-[0.3em] text-ember mt-1">PRODUCTIONS</p>
+      </div>
+      <div class="flex justify-between text-[10px] sm:text-xs tracking-[0.25em] uppercase text-muted font-body mt-5 pt-4 border-t border-white/10">
+        <span>Dir. T. Sudharson</span>
+        <span id="slate-status">Rolling…</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash" class="absolute inset-0 bg-white opacity-0 pointer-events-none"></div>
+</div>
+
+<!-- ============ SITE CONTENT ============ -->
+<div id="site" class="opacity-0">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-film-bg/70 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="font-slate text-xl tracking-widest text-cream">TS<span class="text-ember">.</span>PRODUCTIONS</a>
+      <div class="hidden sm:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-muted font-body">
+        <a href="#about" class="hover:text-gold transition-colors">Studio</a>
+        <a href="#showcase" class="hover:text-gold transition-colors">Reels &amp; Films</a>
+        <a href="#connect" class="hover:text-gold transition-colors">Connect</a>
+      </div>
+      <a href="#connect" class="text-xs uppercase tracking-[0.2em] border border-gold/40 text-gold rounded-full px-4 py-2 hover:bg-gold hover:text-film-black transition-colors font-body">Get in touch</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header id="hero" class="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-16 overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#241a11_0%,_#0B0908_60%)]"></div>
+      <div class="reel-track opacity-[0.06]"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto w-full grid md:grid-cols-[1.3fr_1fr] gap-12 items-center">
+      <div>
+        <p class="font-credit italic text-gold text-lg mb-3 reveal" style="--d:0s">Scene 01 — an independent story begins</p>
+        <h1 class="font-slate text-6xl sm:text-8xl leading-[0.92] tracking-wide text-cream reveal" style="--d:.1s">
+          TAMIL SUDHARSON<br><span class="text-ember">PRODUCTIONS</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-muted text-base sm:text-lg leading-relaxed reveal" style="--d:.2s">
+          An independent Tamil short film production house committed to bringing original stories to life —
+          because even the shortest story can leave the longest impression.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-4 reveal" style="--d:.3s">
+          <a href="#showcase" class="bg-ember text-film-black font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded-full hover:bg-gold transition-colors">▶ Watch the Work</a>
+          <a href="#connect" class="border border-white/15 text-cream font-body text-sm tracking-wide px-7 py-3.5 rounded-full hover:border-gold hover:text-gold transition-colors">Contact the Studio</a>
+        </div>
+      </div>
+
+      <div class="relative reveal" style="--d:.25s">
+        <div class="absolute -inset-4 border border-gold/20 rounded-lg -z-10"></div>
+        <img src="assets/logo.jpeg" alt="Tamil Sudharson Productions logo" class="w-full rounded-lg shadow-2xl shadow-black/60 border border-white/10">
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted text-[10px] tracking-[0.3em] uppercase">
+      <span>Scroll</span>
+      <span class="w-px h-8 bg-gradient-to-b from-gold to-transparent"></span>
+    </div>
+  </header>
+
+  <!-- ============ ABOUT / STUDIO ============ -->
+  <section id="about" class="relative py-28 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="grid md:grid-cols-[0.9fr_1.4fr] gap-14 items-start">
+        <div class="reveal-on-scroll">
+          <div class="relative w-full max-w-sm mx-auto md:mx-0">
+            <div class="absolute -inset-3 border border-ember/30 rounded-lg"></div>
+            <img src="assets/profile.png" alt="T. Sudharson, Director" class="w-full rounded-lg grayscale-[15%] shadow-2xl shadow-black/60 border border-white/10">
+            <p class="mt-4 text-center md:text-left font-credit italic text-gold text-sm">T. Sudharson — Director &amp; Founder</p>
+          </div>
+        </div>
+
+        <div class="reveal-on-scroll">
+          <p class="font-slate text-ember tracking-[0.3em] text-sm mb-3">SCENE 02 — WHO WE ARE</p>
+          <h2 class="font-slate text-4xl sm:text-5xl tracking-wide mb-6">The Studio</h2>
+          <p class="text-muted leading-relaxed mb-4">
+            Tamil Sudharson Productions is an independent Tamil short film production house committed to
+            bringing original stories to life through the art of filmmaking. We believe that even the
+            shortest stories can leave a lasting impact.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-x-8 gap-y-3 my-8">
+            <p class="font-slate text-cream/90 tracking-wide text-lg border-b border-white/10 pb-2">Tamil Short Films</p>
+            <p class="font-slate text-cream/90 tracking-wide text-lg border-b border-white/10 pb-2">Independent Film Production</p>
+            <p class="font-slate text-cream/90 tracking-wide text-lg border-b border-white/10 pb-2">Screenwriting</p>
+            <p class="font-slate text-cream/90 tracking-wide text-lg border-b border-white/10 pb-2">Film Direction</p>
+            <p class="font-slate text-cream/90 tracking-wide text-lg border-b border-white/10 pb-2">Cinematic Storytelling</p>
+            <p class="font-slate text-cream/90 tracking-wide text-lg border-b border-white/10 pb-2">Behind-the-Scenes Content</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6 mt-10">
+            <div class="bg-film-card/60 border border-white/10 rounded-lg p-6">
+              <p class="font-credit italic text-gold mb-2">Our Passion</p>
+              <p class="text-muted text-sm leading-relaxed">Creating meaningful, emotional, and entertaining short films that connect with audiences — every project crafted with creativity, dedication, and a love for cinema.</p>
+            </div>
+            <div class="bg-film-card/60 border border-white/10 rounded-lg p-6">
+              <p class="font-credit italic text-gold mb-2">Our Vision</p>
+              <p class="text-muted text-sm leading-relaxed">To produce high-quality Tamil short films that inspire, entertain, and showcase fresh talent while building a strong identity in independent cinema.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHOWCASE ============ -->
+  <section id="showcase" class="relative py-28 px-6 border-t border-white/5 bg-film-alt/40">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-14 reveal-on-scroll">
+        <p class="font-slate text-ember tracking-[0.3em] text-sm mb-3">SCENE 03 — THE WORK</p>
+        <h2 class="font-slate text-4xl sm:text-5xl tracking-wide">Reels &amp; Films</h2>
+        <p class="text-muted mt-3 max-w-xl">A running reel of shorts, behind-the-scenes cuts, and Instagram drops. New cuts get added here as they release.</p>
+      </div>
+
+      <!-- Instagram Reels -->
+      <div class="mb-16">
+        <div class="flex items-center gap-3 mb-6 reveal-on-scroll">
+          <span class="w-8 h-px bg-gold"></span>
+          <h3 class="font-slate tracking-[0.2em] text-lg text-cream/90">INSTAGRAM REELS</h3>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Reel Card Template x4 -->
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame">
+              <!-- TODO: replace src below with the actual Instagram reel embed URL, e.g. https://www.instagram.com/reel/REEL_ID/embed -->
+              <iframe class="reel-iframe" src="about:blank" title="Instagram Reel 1" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Reel coming soon</span>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/tsproductionsoffl?igsh=OG1wOXZsbXkyMXFr" target="_blank" rel="noopener" class="card-btn">View on Instagram ↗</a>
+          </div>
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame">
+              <iframe class="reel-iframe" src="about:blank" title="Instagram Reel 2" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Reel coming soon</span>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/tsproductionsoffl?igsh=OG1wOXZsbXkyMXFr" target="_blank" rel="noopener" class="card-btn">View on Instagram ↗</a>
+          </div>
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame">
+              <iframe class="reel-iframe" src="about:blank" title="Instagram Reel 3" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Reel coming soon</span>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/tsproductionsoffl?igsh=OG1wOXZsbXkyMXFr" target="_blank" rel="noopener" class="card-btn">View on Instagram ↗</a>
+          </div>
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame">
+              <iframe class="reel-iframe" src="about:blank" title="Instagram Reel 4" loading="lazy" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Reel coming soon</span>
+              </div>
+            </div>
+            <a href="https://www.instagram.com/tsproductionsoffl?igsh=OG1wOXZsbXkyMXFr" target="_blank" rel="noopener" class="card-btn">View on Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Films -->
+      <div>
+        <div class="flex items-center gap-3 mb-6 reveal-on-scroll">
+          <span class="w-8 h-px bg-gold"></span>
+          <h3 class="font-slate tracking-[0.2em] text-lg text-cream/90">YOUTUBE FILMS</h3>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Video Card Template x4 -->
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame frame-wide">
+              <!-- TODO: replace src below with the actual YouTube embed URL, e.g. https://www.youtube.com/embed/VIDEO_ID -->
+              <iframe class="reel-iframe" src="about:blank" title="YouTube Film 1" loading="lazy" frameborder="0" allowfullscreen></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Film coming soon</span>
+              </div>
+            </div>
+            <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
+          </div>
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame frame-wide">
+              <iframe class="reel-iframe" src="about:blank" title="YouTube Film 2" loading="lazy" frameborder="0" allowfullscreen></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Film coming soon</span>
+              </div>
+            </div>
+            <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
+          </div>
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame frame-wide">
+              <iframe class="reel-iframe" src="about:blank" title="YouTube Film 3" loading="lazy" frameborder="0" allowfullscreen></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Film coming soon</span>
+              </div>
+            </div>
+            <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
+          </div>
+          <div class="reel-card reveal-on-scroll">
+            <div class="reel-frame frame-wide">
+              <iframe class="reel-iframe" src="about:blank" title="YouTube Film 4" loading="lazy" frameborder="0" allowfullscreen></iframe>
+              <div class="reel-placeholder">
+                <span class="text-3xl">▶</span>
+                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Film coming soon</span>
+              </div>
+            </div>
+            <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CONNECT ============ -->
+  <section id="connect" class="relative py-28 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-14 reveal-on-scroll">
+        <p class="font-slate text-ember tracking-[0.3em] text-sm mb-3">SCENE 04 — CONNECT</p>
+        <h2 class="font-slate text-4xl sm:text-5xl tracking-wide">Let's Make Something</h2>
+        <p class="text-muted mt-3 max-w-xl">For collaborations, casting, or just to talk cinema — reach out.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="https://www.instagram.com/tsproductionsoffl?igsh=OG1wOXZsbXkyMXFr" target="_blank" rel="noopener" class="connect-card reveal-on-scroll">
+          <span class="connect-icon">◎</span>
+          <p class="connect-label">Instagram</p>
+          <p class="connect-value">@tsproductionsoffl</p>
+        </a>
+        <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="connect-card reveal-on-scroll">
+          <span class="connect-icon">▶</span>
+          <p class="connect-label">YouTube</p>
+          <p class="connect-value">@tsproductionsoffl</p>
+        </a>
+        <a href="tel:+919941039670" class="connect-card reveal-on-scroll">
+          <span class="connect-icon">☎</span>
+          <p class="connect-label">Phone</p>
+          <p class="connect-value">+91 99410 39670</p>
+        </a>
+        <a href="mailto:sudharsonm29@gmail.com" class="connect-card reveal-on-scroll">
+          <span class="connect-icon">✉</span>
+          <p class="connect-label">Email</p>
+          <p class="connect-value break-all">sudharsonm29@gmail.com</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-white/5 py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted tracking-wide">
+      <p class="font-slate tracking-[0.2em] text-cream/70">TAMIL SUDHARSON PRODUCTIONS</p>
+      <p>© <span id="year"></span> — Independent Tamil Short Films. All stories reserved.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
