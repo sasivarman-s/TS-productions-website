@@ -77,6 +77,7 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
 
+
 /*
  * ===================== ADDING NEW REELS / VIDEOS =====================
  * This site has no admin panel or database — updates are made directly
@@ -97,3 +98,4 @@
  * Once a real src is set, the placeholder play icon behind it
  * is simply covered and can be left as-is.
  */
+
