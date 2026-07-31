@@ -2,7 +2,7 @@
 
 A cinematic, single-page portfolio site built for **Tamil Sudharson Productions**, an independent Tamil short-film production house. The site introduces the studio, showcases its director, and hosts a growing reel of Instagram and YouTube work.
 
-**Live site:** https://sasivarman-s.github.io/TS-productions-website/
+**Live site:** https://ts-productions-website.vercel.app/
 **Repository:** https://github.com/sasivarman-s/TS-productions-website
 
 ---
@@ -57,11 +57,11 @@ python3 -m http.server 8000
 
 ## Deploying
 
-Live on **GitHub Pages**, deployed directly from this repository:
+Live on **Vercel**, deployed directly from this GitHub repository — pushes to the repo trigger an automatic redeploy.
 
 1. Push this folder to a GitHub repository
-2. Repo **Settings → Pages** → set source to the `main` branch (root)
-3. Site goes live at `https://<username>.github.io/<repo-name>/`
+2. In Vercel, import the repo as a new project (no build command needed — it's a static site, framework preset: "Other")
+3. Vercel deploys it and assigns a live `*.vercel.app` URL automatically
 
 ## Adding New Reels / Videos
 
