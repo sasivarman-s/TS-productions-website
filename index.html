@@ -15,6 +15,7 @@
 <link rel="icon" href="logo.jpeg">
 
 <!-- Tailwind (CDN, config inline, no build step) -->
+<!-- Colors below match the logo theme in style.css -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -22,15 +23,15 @@
       extend: {
         colors: {
           film: {
-            black: '#050403',
-            bg: '#0B0908',
-            alt: '#15100C',
-            card: '#1B1511',
+            black: '#000000',
+            bg: '#000000',
+            alt: '#080707',
+            card: '#12100E',
           },
-          gold: '#E8A33D',
-          ember: '#D6572A',
-          cream: '#F2E9DC',
-          muted: '#9C8F7E',
+          gold: '#F7B733',
+          ember: '#EC5B1E',
+          cream: '#F7F5F2',
+          muted: '#A39E98',
         },
         fontFamily: {
           slate: ['"Bebas Neue"', 'sans-serif'],
@@ -81,7 +82,7 @@
 <div id="site" class="opacity-0">
 
   <!-- NAV -->
-  <nav class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-film-bg/70 border-b border-white/5">
+  <nav class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-black/75 border-b border-white/5">
     <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
       <a href="#hero" class="font-slate text-xl tracking-widest text-cream">TS<span class="text-ember">.</span>PRODUCTIONS</a>
       <div class="hidden sm:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-muted font-body">
@@ -96,29 +97,28 @@
   <!-- ============ HERO ============ -->
   <header id="hero" class="relative min-h-screen flex flex-col justify-center px-6 pt-24 pb-16 overflow-hidden">
     <div class="absolute inset-0 -z-10">
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#241a11_0%,_#0B0908_60%)]"></div>
-      <div class="reel-track opacity-[0.06]"></div>
+      <div class="reel-track opacity-[0.05]"></div>
     </div>
 
     <div class="max-w-6xl mx-auto w-full grid md:grid-cols-[1.3fr_1fr] gap-12 items-center">
       <div>
         <p class="font-credit italic text-gold text-lg mb-3 reveal" style="--d:0s">Scene 01 — an independent story begins</p>
         <h1 class="font-slate text-6xl sm:text-8xl leading-[0.92] tracking-wide text-cream reveal" style="--d:.1s">
-          TAMIL SUDHARSON<br><span class="text-ember">PRODUCTIONS</span>
+          TAMIL SUDHARSON<br><span class="logo-gradient-text">PRODUCTIONS</span>
         </h1>
         <p class="mt-6 max-w-xl text-muted text-base sm:text-lg leading-relaxed reveal" style="--d:.2s">
           An independent Tamil short film production house committed to bringing original stories to life —
           because even the shortest story can leave the longest impression.
         </p>
         <div class="mt-9 flex flex-wrap gap-4 reveal" style="--d:.3s">
-          <a href="#showcase" class="bg-ember text-film-black font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded-full hover:bg-gold transition-colors">▶ Watch the Work</a>
+          <a href="#showcase" class="logo-gradient-btn font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded-full">▶ Watch the Work</a>
           <a href="#connect" class="border border-white/15 text-cream font-body text-sm tracking-wide px-7 py-3.5 rounded-full hover:border-gold hover:text-gold transition-colors">Contact the Studio</a>
         </div>
       </div>
 
       <div class="relative reveal" style="--d:.25s">
         <div class="absolute -inset-4 border border-gold/20 rounded-lg -z-10"></div>
-        <img src="logo.jpeg" alt="Tamil Sudharson Productions logo" class="w-full rounded-lg shadow-2xl shadow-black/60 border border-white/10">
+        <img src="https://ik.imagekit.io/kzpbayifg/image.png" alt="Tamil Sudharson Productions logo" class="w-full rounded-lg shadow-2xl shadow-black/60 border border-white/10">
       </div>
     </div>
 
@@ -136,7 +136,7 @@
         <div class="reveal-on-scroll">
           <div class="relative w-full max-w-sm mx-auto md:mx-0">
             <div class="absolute -inset-3 border border-ember/30 rounded-lg"></div>
-            <img src="profile.png" alt="T. Sudharson, Director" class="w-full rounded-lg grayscale-[15%] shadow-2xl shadow-black/60 border border-white/10">
+            <img src="https://ik.imagekit.io/kzpbayifg/image(3).png" alt="T. Sudharson, Director" class="w-full rounded-lg grayscale-[15%] shadow-2xl shadow-black/60 border border-white/10">
             <p class="mt-4 text-center md:text-left font-credit italic text-gold text-sm">Tamil Sudharson — Director &amp; Founder</p>
           </div>
         </div>
@@ -175,7 +175,7 @@
   </section>
 
   <!-- ============ SHOWCASE ============ -->
-  <section id="showcase" class="relative py-28 px-6 border-t border-white/5 bg-film-alt/40">
+  <section id="showcase" class="relative py-28 px-6 border-t border-white/5 bg-film-alt/60">
     <div class="max-w-6xl mx-auto">
       <div class="mb-14 reveal-on-scroll">
         <p class="font-slate text-ember tracking-[0.3em] text-sm mb-3">SCENE 03 — THE WORK</p>
@@ -184,12 +184,10 @@
       </div>
 
       <!-- Instagram Reels -->
-
-       <!-- CHANGE REEL HERE -->
-
-      <div class="mb-16">
+      <!-- CHANGE REEL HERE | Theme controlled by .showcase-insta in style.css -->
+      <div class="mb-16 showcase-insta">
         <div class="flex items-center gap-3 mb-6 reveal-on-scroll">
-          <span class="w-8 h-px bg-gold"></span>
+          <span class="w-8 h-px section-accent-line"></span>
           <h3 class="font-slate tracking-[0.2em] text-lg text-cream/90"> RECENT INSTAGRAM REELS</h3>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -254,11 +252,10 @@
       </div>
 
       <!-- YouTube Films -->
-
-      <!-- CHANGE FILMS HERE -->
-      <div>
+      <!-- CHANGE FILMS HERE | Theme controlled by .showcase-yt in style.css -->
+      <div class="showcase-yt">
         <div class="flex items-center gap-3 mb-6 reveal-on-scroll">
-          <span class="w-8 h-px bg-gold"></span>
+          <span class="w-8 h-px section-accent-line"></span>
           <h3 class="font-slate tracking-[0.2em] text-lg text-cream/90"> RECENT YOUTUBE FILMS</h3>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -267,30 +264,21 @@
           <!-- Youtube Film CARD-1 -->
           <div class="reel-card reveal-on-scroll">
             <div class="reel-frame frame-wide">
-              <!-- TODO: replace src below with the actual YouTube embed URL, e.g. https://www.youtube.com/embed/VIDEO_ID -->
-              <iframe class="reel-iframe" src="about:blank" title="YouTube Film 1" loading="lazy" frameborder="0" allowfullscreen></iframe>
-              <div class="reel-placeholder">
-                <span class="text-3xl">▶</span>
-                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Recent film</span>
-              </div>
+              <iframe class="reel-iframe" src="https://www.youtube.com/embed/LhAkFsWTC4E?si=CK2kiojUpYgnmwiS" title="YouTube Film 1" loading="lazy" frameborder="0" allowfullscreen></iframe>
             </div>
 
              <!-- CHANGE YOUTUBE LINK HERE inside href="" -->
-            <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
+            <a href="https://youtu.be/LhAkFsWTC4E?si=CK2kiojUpYgnmwiS" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
           </div>
 
           <!-- Youtube Film CARD-2 -->
           <div class="reel-card reveal-on-scroll">
             <div class="reel-frame frame-wide">
-              <iframe class="reel-iframe" src="about:blank" title="YouTube Film 2" loading="lazy" frameborder="0" allowfullscreen></iframe>
-              <div class="reel-placeholder">
-                <span class="text-3xl">▶</span>
-                <span class="text-[10px] tracking-[0.2em] uppercase text-muted mt-2">Recent film</span>
-              </div>
+              <img class="reel-thumb" src="https://ik.imagekit.io/kzpbayifg/image(1).png" alt="YouTube Film 2" loading="lazy">
             </div>
 
             <!-- CHANGE YOUTUBE LINK HERE inside href="" -->
-            <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
+            <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">coming soon!</a>
           </div>
 
           <!-- Youtube Film CARD-3 -->
@@ -307,7 +295,7 @@
             <a href="https://youtube.com/@tsproductionsoffl?si=N-qSMBjZqtKk7od0" target="_blank" rel="noopener" class="card-btn">Watch on YouTube ↗</a>
           </div>
 
-          <!-- Youtube Film CARD-1 -->
+          <!-- Youtube Film CARD-4 -->
           <div class="reel-card reveal-on-scroll">
             <div class="reel-frame frame-wide">
               <iframe class="reel-iframe" src="about:blank" title="YouTube Film 4" loading="lazy" frameborder="0" allowfullscreen></iframe>

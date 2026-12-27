@@ -1,12 +1,67 @@
-/* ===================== BASE ===================== */
+/* ===================== LOGO THEME PALETTE ===================== */
+/* Change any color here to update the whole website's theme */
+:root {
+  /* Backgrounds (pure black like the logo backdrop) */
+  --bg-main: #000000;
+  --bg-alt: #080707;
+  --bg-card: #12100E;
+  --bg-frame: #070606;
+
+  /* Background Ambient Glows (matching the logo's sunset + subtle color splashes) */
+  --bg-glow-sunset: rgba(236, 91, 30, 0.15);
+  --bg-glow-gold: rgba(247, 183, 51, 0.09);
+  --bg-glow-left: rgba(225, 29, 72, 0.07);
+  --bg-glow-right: rgba(14, 165, 233, 0.07);
+
+  /* Brand Accents (sunset gold & orange from "Sudharson" in the logo) */
+  --brand-gold: #F7B733;
+  --brand-orange: #EC5B1E;
+  --brand-gradient: linear-gradient(135deg, #FFD24C 0%, #F7B733 45%, #EC5B1E 100%);
+
+  /* Text (crisp white & metallic silver-gray from the logo camera/reel) */
+  --text-main: #F7F5F2;
+  --text-muted: #A39E98;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+}
+
+/* ===================== PAGE BACKGROUND (LOGO THEME) ===================== */
 html { scroll-behavior: smooth; }
-body { background-color: #0B0908; }
+body {
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, var(--bg-glow-sunset), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 50% 15%, var(--bg-glow-gold), transparent 70%),
+    radial-gradient(circle at 10% 45%, var(--bg-glow-left), transparent 40%),
+    radial-gradient(circle at 90% 60%, var(--bg-glow-right), transparent 40%);
+  background-attachment: fixed;
+  color: var(--text-main);
+}
 
 *{
   cursor: pointer;
 }
 
-::selection { background: #E8A33D; color: #050403; }
+::selection { background: var(--brand-gold); color: var(--bg-main); }
+
+/* Logo sunset gradient helpers (used on hero title & primary button) */
+.logo-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-gradient-btn {
+  background: var(--brand-gradient);
+  color: var(--bg-main);
+  transition: filter .2s ease, transform .2s ease;
+}
+.logo-gradient-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
 
 /* ===================== CLAPPERBOARD INTRO ===================== */
 #slate-intro {
@@ -115,16 +170,40 @@ body { background-color: #0B0908; }
   background-image: repeating-linear-gradient(
     90deg,
     transparent 0 38px,
-    #E8A33D 38px 40px
+    var(--brand-gold) 38px 40px
   );
+}
+
+/* ===================== SHOWCASE SECTION THEMES ===================== */
+/* Edit these variables to re-theme the Instagram and YouTube sections */
+.showcase-insta {
+  --section-accent: var(--brand-gold);
+  --section-accent-soft: rgba(247, 183, 51, 0.12);
+  --section-card-bg: var(--bg-card);
+  --section-frame-bg: var(--bg-frame);
+  --section-border: var(--border-subtle);
+  --section-btn-hover-text: var(--bg-main);
+}
+
+.showcase-yt {
+  --section-accent: var(--brand-orange);
+  --section-accent-soft: rgba(236, 91, 30, 0.14);
+  --section-card-bg: var(--bg-card);
+  --section-frame-bg: var(--bg-frame);
+  --section-border: var(--border-subtle);
+  --section-btn-hover-text: var(--text-main);
+}
+
+.section-accent-line {
+  background-color: var(--section-accent, #E8A33D);
 }
 
 /* ===================== SHOWCASE CARDS ===================== */
 .reel-card {
   display: flex;
   flex-direction: column;
-  background: #1B1511;
-  border: 1px solid rgba(255,255,255,.08);
+  background: var(--section-card-bg, #1B1511);
+  border: 1px solid var(--section-border, rgba(255,255,255,.08));
   border-radius: 10px;
   overflow: hidden;
 }
@@ -133,19 +212,23 @@ body { background-color: #0B0908; }
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 16;
-  background: #0f0c0a;
-  border-bottom: 1px solid rgba(255,255,255,.08);
+  background: var(--section-frame-bg, #0f0c0a);
+  border-bottom: 1px solid var(--section-border, rgba(255,255,255,.08));
 }
 .reel-frame.frame-wide {
   aspect-ratio: 16 / 9;
 }
 
-.reel-iframe {
+.reel-iframe,
+.reel-thumb {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
+}
+.reel-thumb {
+  object-fit: cover;
 }
 
 .reel-placeholder {
@@ -155,8 +238,8 @@ body { background-color: #0B0908; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #E8A33D;
-  background: radial-gradient(ellipse at center, rgba(230,160,60,.08), transparent 70%);
+  color: var(--section-accent, #E8A33D);
+  background: radial-gradient(ellipse at center, var(--section-accent-soft, rgba(230,160,60,.08)), transparent 70%);
 }
 
 .card-btn {
@@ -166,13 +249,13 @@ body { background-color: #0B0908; }
   font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: #E8A33D;
-  border-top: 1px solid rgba(255,255,255,.08);
+  color: var(--section-accent, #E8A33D);
+  border-top: 1px solid var(--section-border, rgba(255,255,255,.08));
   transition: background .2s ease, color .2s ease;
 }
 .card-btn:hover {
-  background: #E8A33D;
-  color: #050403;
+  background: var(--section-accent, #E8A33D);
+  color: var(--section-btn-hover-text, #050403);
 }
 
 /* ===================== CONNECT CARDS ===================== */
@@ -182,34 +265,34 @@ body { background-color: #0B0908; }
   align-items: flex-start;
   gap: .35rem;
   padding: 1.75rem 1.5rem;
-  background: #1B1511;
-  border: 1px solid rgba(255,255,255,.08);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
   transition: border-color .25s ease, transform .25s ease;
 }
 .connect-card:hover {
-  border-color: #E8A33D;
+  border-color: var(--brand-gold);
   transform: translateY(-3px);
 }
 .connect-icon {
   font-size: 1.5rem;
-  color: #D6572A;
+  color: var(--brand-orange);
   margin-bottom: .5rem;
 }
 .connect-label {
   font-family: "Bebas Neue", sans-serif;
   letter-spacing: .15em;
   font-size: 1rem;
-  color: #F2E9DC;
+  color: var(--text-main);
 }
 .connect-value {
   font-size: .8rem;
-  color: #9C8F7E;
+  color: var(--text-muted);
 }
 
 /* ===================== ACCESSIBILITY ===================== */
 a:focus-visible, button:focus-visible {
-  outline: 2px solid #E8A33D;
+  outline: 2px solid var(--brand-gold);
   outline-offset: 2px;
 }
 
